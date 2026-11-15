@@ -37,7 +37,7 @@ python3 --version
 
 On Windows, type `python --version` instead.
 
-If it prints `Python 3.10` or higher, skip to step 2.
+If it prints `Python 3.10` or higher (for example 3.11, 3.12, or 3.13), skip to step 2.
 
 If it prints an older version (a new Mac often has 3.9), or a box pops up offering to install "command line developer tools", close the box and install Python with the commands below.
 
@@ -99,7 +99,7 @@ python3 -m pip install -r requirements.txt && python3 -m streamlit run demo/app.
 python -m pip install -r requirements.txt && python -m streamlit run demo/app.py
 ```
 
-You'll see a lot of text scroll by, and maybe a yellow `WARNING`. That's normal. The first time takes a minute or two.
+You'll see a lot of text scroll by, and maybe a `WARNING` or a notice about a new version of pip. That's normal, even if the wording sounds alarming. The first time takes a minute or two.
 
 It's ready when you see **You can now view your Streamlit app in your browser**. Your browser then opens the app at `http://localhost:8501`. If it doesn't open on its own, open your browser and go to `http://localhost:8501`. Only your own computer can open it.
 
@@ -107,7 +107,7 @@ Leave the terminal window open while you use the app. Closing it stops the app.
 
 ### 5. Connect to the gateway
 
-The app needs a gateway URL and an API key. **If your administrator already gave you both, skip to item 4**, and use the URL exactly as they gave it (it may start with `http://` or `https://`).
+The app needs a gateway URL and an API key. **If your administrator already gave you both, skip to item 4 in the list below**, and use the URL exactly as they gave it (it may start with `http://` or `https://`).
 
 To get them yourself, ask your gateway administrator for access to the gateway's dashboard, then:
 
