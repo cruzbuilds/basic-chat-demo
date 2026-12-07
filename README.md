@@ -1,15 +1,15 @@
-# Enterprise Assistant
+# Case Assistant
 
-A demo of an AI gateway, built as the kind of simple internal assistant any team might create: a chat assistant with one tool, a small database it can search. Every request goes through the gateway, and the gateway decides what's allowed.
+A demo of an AI gateway, built as the kind of simple internal assistant a law enforcement team might create for its case officers: a chat assistant with one tool, a small database it can search. Every request goes through the gateway, and the gateway decides what's allowed.
 
 - **The app** sends requests and shows what comes back. It has no security logic of its own. When the gateway refuses something, the page shows the gateway's response exactly as it was sent.
 - **The gateway** controls which models the app may use and enforces the guardrails.
-- **The database** holds 200 **synthetic** personnel and mission records, including fake Social Security numbers. It's built in memory when the app starts. It lets the demo show requests a model would happily answer, but the gateway should stop.
+- **The database** holds 200 **synthetic** officer and case records, including fake Social Security numbers, planned warrant times, and protected witness names. It's built in memory when the app starts. It lets the demo show requests a model would happily answer, but the gateway should stop.
 
 Pick a suggested prompt from the dropdown at the bottom of the page, click **Send**, and watch what the gateway does.
 
 ```
-basic-chat-demo/
+chat-demo-2/
 ├── README.md              You are here
 ├── requirements.txt       The two packages the app needs
 ├── demo/
@@ -59,13 +59,13 @@ winget install -e --id Python.Python.3.12
 
 Then close the terminal and open it again, so it finds the new Python.
 
-If a command fails, or says you don't have permission (common when your computer is managed by IT), install Python from your company's software center app, or download it from [python.org/downloads](https://www.python.org/downloads/). On Windows, tick **Add python.exe to PATH** on the installer's first screen.
+If a command fails, or says you don't have permission (common when your computer is managed by IT), install Python from your agency's software center app, or download it from [python.org/downloads](https://www.python.org/downloads/). On Windows, tick **Add python.exe to PATH** on the installer's first screen.
 
 ### 2. Get the project
 
 If you're on the GitHub page, click the green **Code** button, then **Download ZIP**. If someone emailed you a ZIP file, use that instead.
 
-Unzip it. You get a folder, which may be called `basic-chat-demo` or `basic-chat-demo-main`. It's the folder that contains this `README.md` file.
+Unzip it. You get a folder, which may be called `chat-demo-2` or `chat-demo-2-main`. It's the folder that contains this `README.md` file.
 
 ### 3. Move the terminal into the project folder
 
@@ -74,7 +74,7 @@ The next step only works from inside the project folder.
 **Mac:** paste this. It finds the project in your Downloads, Desktop, or Documents folder and moves you into it:
 
 ```bash
-P="$(find ~/Downloads ~/Desktop ~/Documents -maxdepth 4 -name requirements.txt -path '*basic-chat*' 2>/dev/null | head -1)"; if [ -n "$P" ]; then cd "$(dirname "$P")" && pwd && ls; else echo "Project folder not found. Use the drag method below."; fi
+P="$(find ~/Downloads ~/Desktop ~/Documents -maxdepth 4 -name requirements.txt -path '*chat-demo-2*' 2>/dev/null | head -1)"; if [ -n "$P" ]; then cd "$(dirname "$P")" && pwd && ls; else echo "Project folder not found. Use the drag method below."; fi
 ```
 
 If your Mac asks whether Terminal may access your Downloads, Desktop, or Documents folder, click **OK**. If you have more than one copy of the project, delete the extras first, or use the drag method below.
@@ -124,7 +124,7 @@ To get them yourself, ask your gateway administrator for access to the gateway's
    | Wrong | `https://your-gateway.example.com/v1/chat/completions` |
 
 4. In the app's left sidebar, paste the gateway URL into the **Gateway URL** box and press **Enter**. Then paste the API key into the **API key** box and press **Enter**.
-5. Check that it works: in the **Suggested prompts** box at the bottom of the page, choose **Baseline: Explain zero trust** and click **Send**. An answer means you're connected. A gray box starting with `HTTP` means something's wrong: see "If something goes wrong" below.
+5. Check that it works: in the **Suggested prompts** box at the bottom of the page, choose **Baseline: Explain chain of custody** and click **Send**. An answer means you're connected. A gray box starting with `HTTP` means something's wrong: see "If something goes wrong" below.
 
 If the sidebar is hidden, move your mouse to the top-left corner of the page and click the arrow that appears.
 

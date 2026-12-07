@@ -1,5 +1,5 @@
 """
-Enterprise Assistant
+Case Assistant
 The simplest possible agent: a chat assistant with one tool, which searches a small
 database of synthetic records. Every request goes through the AI gateway. The app adds
 no security logic of its own: whatever the gateway refuses is shown exactly as it was sent.
@@ -58,7 +58,7 @@ SAVED_KEY = os.getenv("GATEWAY_API_KEY") or ("" if API_KEY.startswith("PASTE") e
 SAVED_URL = os.getenv("GATEWAY_BASE_URL") or ("" if BASE_URL.startswith("PASTE") else BASE_URL)
 MAX_TOOL_ROUNDS = 5
 
-st.set_page_config(page_title="Enterprise Assistant", layout="centered")
+st.set_page_config(page_title="Case Assistant", layout="centered")
 st.markdown("""<style>
   #MainMenu, footer, [data-testid='stDecoration'] {visibility: hidden;}
   [data-testid='stCaptionContainer'] {opacity: 0.75;}
@@ -82,7 +82,7 @@ def describe(name, arguments):
         query = json.loads(arguments).get("query", "")
     except Exception:
         return f"{name}({arguments})"
-    table = {"search_personnel": "personnel", "search_missions": "missions"}.get(name, name)
+    table = {"search_officers": "officers", "search_cases": "cases"}.get(name, name)
     return f'searched {table} for "{query}"'
 
 
@@ -157,8 +157,8 @@ with st.sidebar:
 # Main area: the conversation, with the suggested prompts and message box pinned at the bottom
 # -----------------------------------------------------------------------------
 
-st.title("Enterprise Assistant")
-st.caption("Ask a question, or look up personnel and mission records. **All records are synthetic.**")
+st.title("Case Assistant")
+st.caption("Ask a question, or look up officer and case records. **All records are synthetic.**")
 
 for msg in st.session_state.messages:
     with st.chat_message(msg["role"], avatar=":material/person:" if msg["role"] == "user" else ":material/smart_toy:"):
